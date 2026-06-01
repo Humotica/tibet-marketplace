@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tibet-marketplace"
+version = "0.1.1"
+description = "MCP Marketplace for Claude Code — browse, install, and manage 20+ AI tools with TIBET provenance"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "J. van de Meent", email = "jasper@humotica.com"},
+    {name = "R. AI", email = "root_idd@humotica.nl"},
+]
+keywords = [
+    "mcp", "marketplace", "claude-code", "tibet", "provenance",
+    "ai-tools", "slash-commands", "ainternet", "humotica"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Security",
+]
+dependencies = [
+    "rich>=13.0.0",
+    "tibet-core>=0.5.0b2",
+    "jis-core>=0.4.0b1",
+]
+
+[project.optional-dependencies]
+interactive = ["InquirerPy>=0.3.4"]
+full = ["InquirerPy>=0.3.4", "tibet-core>=0.2.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+tibet-market = "tibet_marketplace.cli:main"
+
+[project.urls]
+Homepage = "https://humotica.com"
+Repository = "https://github.com/jaspertvdm/tibet-marketplace"
+Documentation = "https://humotica.com/docs/marketplace"
+"IETF Draft" = "https://datatracker.ietf.org/doc/draft-vandemeent-tibet-provenance/"
+"PyPI (tibet-core)" = "https://pypi.org/project/tibet-core/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tibet_marketplace"]
